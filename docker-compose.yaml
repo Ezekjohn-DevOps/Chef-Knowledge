@@ -1,0 +1,24 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-9000}:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    environment:
+      CHEF_NAME: ${CHEF_NAME:-Chef}
+
+  monolith:
+    build: ./monolith
+    ports:
+      - "${MONOLITH_PORT:-9001}:5000"
+    environment:
+      CHEF_NAME: ${CHEF_NAME:-Chef}
+    volumes:
+      - orders-data:/app/data
+
+volumes:
+  orders-data:

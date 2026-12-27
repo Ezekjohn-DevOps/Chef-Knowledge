@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chef Knowledge</title>
+<h1>Chef Knowledge</h1>
+<ul id="tips"></ul>
+<script>
+fetch("api/tips").then(r => r.json()).then(data => {
+  for (const tip of data.tips) {
+    const li = document.createElement("li");
+    li.textContent = tip;
+    document.getElementById("tips").appendChild(li);
+  }
+});
+</script>
