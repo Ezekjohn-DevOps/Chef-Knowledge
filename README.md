@@ -46,6 +46,11 @@ docker compose up -d --build frontend backend
 ```
 docker compose run --rm monolith pytest
 ```
+## Run as appuser
+
+- After running monolith with Gunicorn, then I run container as non-root user.
+
+- Improved the Docker image by pinning dependencies and running the app as a non-root user.
 
 ## What I learned
 
